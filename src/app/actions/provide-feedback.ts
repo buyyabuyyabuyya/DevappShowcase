@@ -3,7 +3,7 @@
 import { auth } from "@clerk/nextjs/server";
 import { provideFeedback as firestoreProvideFeedback } from "@/lib/firestore/ratings";
 import { revalidatePath } from "next/cache";
-import { Timestamp } from "firebase/firestore";
+import { Timestamp } from "firebase/firestore/lite";
 
 export async function provideFeedback({ 
   appId, 

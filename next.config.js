@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    // Avoid Cloudflare Images billing on the free hosting setup.
+    unoptimized: true,
     remotePatterns: [
       { hostname: 'res.cloudinary.com' },
       { hostname: 'img.clerk.com' },
@@ -16,7 +18,11 @@ const nextConfig = {
   },
   // Optimize performance by enabling features that help with caching and performance
   productionBrowserSourceMaps: true, // Enable source maps in production
-  swcMinify: true, // Use SWC for minification instead of Terser
+  eslint: {
+    // ESLint runs separately via `npm run lint`; this avoids Next's legacy
+    // programmatic ESLint integration, which is incompatible with flat config.
+    ignoreDuringBuilds: true,
+  },
   // Configure headers for static files to improve caching
   async headers() {
     return [

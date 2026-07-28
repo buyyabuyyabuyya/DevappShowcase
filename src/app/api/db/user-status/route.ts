@@ -3,7 +3,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { getUserProfile } from '@/lib/firestore/users';
-import { DocumentData } from 'firebase/firestore';
+import { DocumentData } from 'firebase/firestore/lite';
 
 interface UserResult {
   success: boolean;

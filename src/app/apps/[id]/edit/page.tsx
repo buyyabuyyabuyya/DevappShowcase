@@ -4,8 +4,13 @@ import { getAppById } from "@/lib/firestore/apps";
 import { EditAppForm } from "@/components/apps/edit-app-form";
 import { notFound, redirect } from "next/navigation";
 
-export default async function EditAppPage({ params }: { params: { id: string } }) {
-  const appResponse = await getAppById(params.id);
+export default async function EditAppPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const appResponse = await getAppById(id);
   
   if (!appResponse.success || !appResponse.app) {
     notFound();

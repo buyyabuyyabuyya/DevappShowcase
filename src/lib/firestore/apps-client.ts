@@ -2,7 +2,7 @@ import { db } from '../firebase';
 import { 
   collection, doc, getDoc, getDocs, 
   query, where, orderBy, limit
-} from 'firebase/firestore';
+} from 'firebase/firestore/lite';
 
 // Client-safe version of apps.ts - without server-only imports
 // This only includes functions needed by client components

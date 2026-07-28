@@ -3,7 +3,7 @@ import {
   collection, doc, setDoc, getDoc, 
   getDocs, updateDoc, deleteDoc, query, 
   where, limit, orderBy, DocumentData
-} from 'firebase/firestore';
+} from 'firebase/firestore/lite';
 
 // User operations
 export async function getUser(userId: string) {

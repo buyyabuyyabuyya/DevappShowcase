@@ -6,8 +6,13 @@ import { notFound } from "next/navigation";
 
 export const revalidate = 300;
 
-export default async function AppDetailPage({ params }: { params: { id: string } }) {
-  const appResponse = await getAppById(params.id);
+export default async function AppDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const appResponse = await getAppById(id);
   
   if (!appResponse.success || !appResponse.app) {
     notFound();
@@ -16,7 +21,7 @@ export default async function AppDetailPage({ params }: { params: { id: string }
   const app = appResponse.app as any; // Type assertion to handle different data structure
   
   // Fetch feedback data
-  const feedbackResponse = await getAppFeedback(params.id);
+  const feedbackResponse = await getAppFeedback(id);
   if (feedbackResponse.success && Array.isArray(feedbackResponse.feedback)) {
     // Make sure each feedback item's timestamp is valid
     app.feedback = feedbackResponse.feedback.map((item: any) => {

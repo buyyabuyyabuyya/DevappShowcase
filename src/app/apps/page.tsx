@@ -8,18 +8,18 @@ import { Button } from "@/components/ui/button";
 export const revalidate = 300;
 
 interface AppsPageProps {
-  searchParams: {
+  searchParams: Promise<{
     type?: string;
     featured?: string;
     category?: string;
     search?: string;
     sort?: string;
     page?: string;
-  };
+  }>;
 }
 
 export default async function AppsPage({ searchParams }: AppsPageProps) {
-  const { type, featured, category, search, sort = 'recent', page = '1' } = searchParams;
+  const { type, featured, category, search, sort = 'recent', page = '1' } = await searchParams;
   const currentPage = parseInt(page) || 1;
   const appsPerPage = 8;
 

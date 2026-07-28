@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { updateUserSubscriptionStatus } from "@/lib/firestore/users";
-import { getDoc, doc, updateDoc, serverTimestamp, getDocs, query, collection, where } from 'firebase/firestore';
+import { getDoc, doc, updateDoc, serverTimestamp, getDocs, query, collection, where } from 'firebase/firestore/lite';
 import { db } from '@/lib/firebase';
 import { stripe } from "@/lib/stripe";
 

@@ -2,9 +2,9 @@ import { db } from '../firebase';
 import { 
   collection, doc, addDoc, getDoc, getDocs, 
   updateDoc, deleteDoc, query, where, orderBy, 
-  limit, startAfter, serverTimestamp, increment, getCountFromServer, deleteField,
+  limit, startAfter, serverTimestamp, increment, getCount, deleteField,
   DocumentData, Timestamp, QueryConstraint
-} from 'firebase/firestore';
+} from 'firebase/firestore/lite';
 import { getUserByClerkId } from './users';
 import { auth } from '@clerk/nextjs/server';
 import { revalidatePath } from 'next/cache';
@@ -74,6 +74,11 @@ function serializeListApp(docId: string, data: Record<string, any>) {
   const description = typeof data.description === 'string'
     ? data.description.slice(0, 260)
     : '';
+  const storedIconUrl = typeof data.iconUrl === 'string' ? data.iconUrl : '';
+  const iconVersion = toDateValue(data.updatedAt)?.getTime() || 0;
+  const iconUrl = storedIconUrl.startsWith('data:image/')
+    ? `/api/apps/${encodeURIComponent(docId)}/icon?v=${iconVersion}`
+    : storedIconUrl;
 
   return {
     id: docId,
@@ -84,7 +89,7 @@ function serializeListApp(docId: string, data: Record<string, any>) {
     category: data.category || '',
     pricingModel: data.pricingModel || '',
     liveUrl: data.liveUrl || '',
-    iconUrl: data.iconUrl || '',
+    iconUrl,
     isPromoted: !!data.isPromoted,
     createdAt,
     updatedAt,
@@ -577,7 +582,7 @@ export async function getAppsCount(options: { appType?: string; isPromoted?: boo
     }
 
     const countQuery = query(appsRef, ...constraints);
-    const snapshot = await getCountFromServer(countQuery);
+    const snapshot = await getCount(countQuery);
     return { success: true, count: snapshot.data().count };
   } catch (error) {
     console.error("Error counting apps:", error);

@@ -3,7 +3,7 @@ import {
   doc, getDoc, setDoc, updateDoc, deleteDoc, 
   collection, query, where, getDocs, DocumentData,
   serverTimestamp, Timestamp, increment
-} from 'firebase/firestore';
+} from 'firebase/firestore/lite';
 import { auth } from '@clerk/nextjs/server';
 import { stripe } from "@/lib/stripe";
 

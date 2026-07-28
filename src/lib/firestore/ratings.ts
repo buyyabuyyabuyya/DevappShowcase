@@ -3,7 +3,7 @@ import {
   doc, getDoc, updateDoc, arrayUnion, 
   increment, serverTimestamp, collection, 
   addDoc, Timestamp, query, where, orderBy, getDocs, deleteDoc
-} from 'firebase/firestore';
+} from 'firebase/firestore/lite';
 import { auth } from '@clerk/nextjs/server';
 import { getUserByClerkId } from './users';
 import { revalidatePath } from 'next/cache';

@@ -5,7 +5,7 @@ import { db } from '../firebase';
 import { 
   doc, getDoc, updateDoc,
   serverTimestamp, Timestamp
-} from 'firebase/firestore';
+} from 'firebase/firestore/lite';
 
 // Function to retrieve a user's pro status
 export async function getUserProStatus(userId: string) {

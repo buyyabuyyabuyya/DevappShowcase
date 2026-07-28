@@ -2,7 +2,7 @@ import { db } from '../firebase';
 import { 
   doc, getDoc, collection, 
   query, where, orderBy, getDocs
-} from 'firebase/firestore';
+} from 'firebase/firestore/lite';
 
 // Client-safe version of getAppFeedback (without server imports)
 export async function getAppFeedback(appId: string) {
