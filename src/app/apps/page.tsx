@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 interface AppsPageProps {
   searchParams: Promise<{
