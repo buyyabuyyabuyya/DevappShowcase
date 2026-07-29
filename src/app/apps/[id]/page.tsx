@@ -4,7 +4,7 @@ import { getAppFeedback } from "@/lib/firestore/ratings";
 import { AppDetailView } from "@/components/apps/app-detail-view";
 import { notFound } from "next/navigation";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function AppDetailPage({
   params,

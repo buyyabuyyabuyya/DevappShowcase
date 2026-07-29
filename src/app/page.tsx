@@ -6,9 +6,7 @@ import { HeroSection } from "@/components/home/hero-section";
 import { FeaturedApps } from "@/components/home/featured-apps";
 import { Suspense } from "react";
 
-// R2 is intentionally not enabled, so render Firestore-backed pages on demand
-// instead of relying on an incremental cache that is not persisted.
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 function sortByPromotionRecency<T extends Record<string, any>>(apps: T[]) {
   return [...apps].sort((a, b) => {
